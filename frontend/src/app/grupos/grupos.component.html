@@ -1,0 +1,41 @@
+<div class="container">
+  <h2>📦 Grupos de Pasanaku</h2>
+  <button (click)="nuevo()" class="btn">➕ Nuevo Grupo</button>
+
+  <table class="table">
+    <thead>
+      <tr><th>ID</th><th>Nombre</th><th>Monto Aporte</th><th>Frecuencia</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let g of grupos">
+        <td>{{g.id}}</td>
+        <td>{{g.nombre}}</td>
+        <td>{{g.montoAporte}}</td>
+        <td>{{g.frecuencia}}</td>
+        <td>
+          <button (click)="editar(g)" class="btn-edit">✏️ Editar</button>
+          <button (click)="eliminar(g.id)" class="btn-del">🗑️ Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Modal -->
+  <div class="modal" *ngIf="mostrarModal">
+    <div class="modal-content">
+      <h3>{{ editando ? 'Editar' : 'Nuevo' }} Grupo</h3>
+      <input [(ngModel)]="modelo.nombre" placeholder="Nombre" class="form-control">
+      <input type="number" [(ngModel)]="modelo.montoAporte" placeholder="Monto" class="form-control">
+      <select [(ngModel)]="modelo.frecuencia" class="form-control">
+        <option value="diario">Diario</option>
+        <option value="semanal">Semanal</option>
+        <option value="quincenal">Quincenal</option>
+        <option value="mensual">Mensual</option>
+      </select>
+      <input type="date" [(ngModel)]="modelo.fechaInicio" class="form-control">
+      <!-- Input de descripción ELIMINADO -->
+      <button (click)="guardar()" class="btn-save">Guardar</button>
+      <button (click)="cerrarModal()" class="btn-cancel">Cancelar</button>
+    </div>
+  </div>
+</div>

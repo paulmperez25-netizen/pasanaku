@@ -1,0 +1,35 @@
+<div class="container">
+  <h2>⚠️ Deudores</h2>
+
+  <div class="form-group">
+    <label>Grupo:</label>
+    <select [(ngModel)]="grupoSeleccionadoId" (change)="cargarRondas()" class="form-control">
+      <option [value]="0">-- Seleccione --</option>
+      <option *ngFor="let g of grupos" [value]="g.id">{{ g.nombre }}</option>
+    </select>
+  </div>
+
+  <div class="form-group" *ngIf="rondas.length > 0">
+    <label>Ronda:</label>
+    <select [(ngModel)]="rondaSeleccionadaId" (change)="cargarDeudores()" class="form-control">
+      <option [value]="0">-- Seleccione --</option>
+      <option *ngFor="let r of rondas" [value]="r.id">Ronda {{ r.rondaNumero }} - {{ r.fecha | date:'dd/MM/yyyy' }}</option>
+    </select>
+  </div>
+
+  <table class="table" *ngIf="deudores.length > 0">
+    <thead>
+      <tr><th>Deudor</th><th>Monto Adeudado</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of deudores">
+        <td>{{ d.nombre }}</td>
+        <td>{{ d.monto | currency }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="rondaSeleccionadaId && deudores.length === 0" class="info">
+    ✅ No hay deudores para esta ronda.
+  </div>
+</div>  

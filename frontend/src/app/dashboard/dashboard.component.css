@@ -1,0 +1,5 @@
+.dashboard { padding: 20px; background: #f0f2f5; }
+h1 { text-align: center; margin-bottom: 30px; }
+.seccion { background: white; border-radius: 12px; margin-bottom: 30px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.seccion-titulo { background: #3f51b5; color: white; padding: 12px 20px; font-size: 1.2rem; font-weight: bold; }
+.seccion :not(.seccion-titulo) { padding: 20px; }

@@ -1,0 +1,40 @@
+<div class="container">
+  <h2>👥 Participantes del Pasanaku</h2>
+  <button (click)="nuevo()" class="btn btn-primary">➕ Nuevo Participante</button>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of usuarios">
+        <td>{{ u.id }}</td>
+        <td>{{ u.nombre }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.telefono }}</td>
+        <td>
+          <button (click)="editar(u)" class="btn-edit">✏️</button>
+          <button (click)="eliminar(u.id)" class="btn-del">🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<div class="modal" *ngIf="mostrarModal">
+  <div class="modal-content">
+    <h3>{{ editando ? 'Editar' : 'Nuevo' }} Participante</h3>
+    <input [(ngModel)]="modelo.nombre" placeholder="Nombre" class="form-control">
+    <input [(ngModel)]="modelo.email" placeholder="Email" class="form-control">
+    <input [(ngModel)]="modelo.telefono" placeholder="Teléfono" class="form-control">
+    <button (click)="guardar()" class="btn-save">Guardar</button>
+    <button (click)="cerrarModal()" class="btn-cancel">Cancelar</button>
+  </div>
+</div>
